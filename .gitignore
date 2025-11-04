@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Optional: logs, cache, OS files
+*.log
+.DS_Store
+
+# Ignore specific files
+ai_service\ -\ Copy.py
+server\ -\ Copy.py
