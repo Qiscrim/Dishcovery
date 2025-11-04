@@ -11,3 +11,4 @@ node_modules/
 # Ignore specific files
 ai_service\ -\ Copy.py
 server\ -\ Copy.py
+test_atlas_connection.py
