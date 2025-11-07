@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+<<<<<<< HEAD
+# Optional: logs, cache, OS files
+*.log
+.DS_Store
+
+# Ignore specific files
+ai_service\ -\ Copy.py
+server\ -\ Copy.py
+test_atlas_connection.py
+=======
+# Ignore specific files
+test_atlas_connection.py
+>>>>>>> 2cef55b (Homepage and Finding recipe)
