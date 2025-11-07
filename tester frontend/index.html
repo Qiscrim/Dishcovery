@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DishCovery - Login</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fafafa;
+  }
+  .navbar {
+    background: #f4f4f4;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+  }
+  .profile-menu {
+    position: relative;
+    display: none;
+  }
+  .dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    background: white;
+    box-shadow: 0 0 5px gray;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 10;
+  }
+  .dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: black;
+  }
+  .dropdown a:hover {
+    background: #eee;
+  }
+
+  .auth-box {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  form {
+    border: 1px solid #ccc;
+    padding: 25px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  form input {
+    display: block;
+    margin: 10px auto;
+    padding: 8px;
+    width: 200px;
+  }
+  button {
+    margin: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+  }
+
+  .content {
+    flex-grow: 1;
+    display: none;
+    padding: 20px;
+    text-align: center;
+  }
+  .active-section {
+    display: block;
+  }
+
+  #profile-preview, #bg-preview {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 10px auto;
+  }
+  #bg-preview {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+  }
+
+  h2.welcome {
+    font-size: 28px;
+    color: #333;
+    text-align: center;
+    margin-top: 100px;
+  }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <h2>DishCovery</h2>
+  <div class="profile-menu" id="profile-menu">
+    <img id="profile-icon" src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" width="40" style="cursor:pointer;">
+    <div class="dropdown" id="dropdown-menu">
+      <a href="#" onclick="openSection('edit')">Edit profile</a>
+      <a href="#" onclick="openSection('library')">My library</a>
+      <a href="#" onclick="openSection('favorites')">Favorites</a>
+      <a href="#" onclick="openSection('help')">Help</a>
+      <a href="#" onclick="logout()">Log out</a>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN / SIGNUP -->
+<div class="auth-box" id="auth-box">
+  <form id="auth-form">
+    <h3 id="form-title">Login</h3>
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+    <button type="button" onclick="signup()">Sign Up</button>
+    <p id="message" style="color:red;"></p>
+  </form>
+</div>
+
+<!-- AFTER LOGIN -->
+<div id="welcome" class="content">
+  <h2 class="welcome" id="welcome-text"></h2>
+</div>
+
+<div id="edit-section" class="content">
+  <h3>Edit Profile</h3>
+  <label>Profile Picture:</label>
+  <input type="file" id="profile-pic" accept="image/*">
+  <img id="profile-preview" src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png">
+  <label>Background Picture:</label>
+  <input type="file" id="bg-pic" accept="image/*">
+  <img id="bg-preview" src="https://via.placeholder.com/800x150?text=Background+Preview">
+  <button onclick="saveProfile()">Save</button>
+</div>
+
+<div id="library-section" class="content">
+  <h3>My Library</h3>
+  <p>Recently viewed recipes will appear here.</p>
+</div>
+
+<div id="favorites-section" class="content">
+  <h3>Favorites</h3>
+  <p>Your liked recipes will be shown here.</p>
+</div>
+
+<div id="help-section" class="content">
+  <h3>Help</h3>
+  <p>Welcome to DishCovery! Here’s how it works:</p>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Edit profile</b> → upload profile & background images.</li>
+    <li><b>My library</b> → shows recently seen recipes.</li>
+    <li><b>Favorites</b> → lists your liked recipes.</li>
+    <li><b>Log out</b> → return to the login page.</li>
+  </ul>
+</div>
+
+<script>
+const baseURL = "http://127.0.0.1:8000/users";
+let currentUser = null;
+
+document.getElementById("profile-icon").onclick = () => {
+  const dropdown = document.getElementById("dropdown-menu");
+  dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+};
+
+// login
+document.getElementById("auth-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("username").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    const res = await fetch(`${baseURL}/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, email, password })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      currentUser = data.username || username;
+      document.getElementById("message").innerText = "Login successful!";
+      document.getElementById("message").style.color = "green";
+      setTimeout(showWelcome, 1000);
+    } else {
+      document.getElementById("message").innerText = data.detail || "Login failed.";
+    }
+  } catch {
+    document.getElementById("message").innerText = "Server error.";
+  }
+};
+
+// signup
+async function signup() {
+  const username = document.getElementById("username").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch(`${baseURL}/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, email, password })
+  });
+  const data = await res.json();
+
+  document.getElementById("message").innerText = res.ok
+    ? "Signup successful! You can now log in."
+    : data.detail || "Signup failed.";
+  document.getElementById("message").style.color = res.ok ? "green" : "red";
+}
+
+function showWelcome() {
+  document.getElementById("auth-box").style.display = "none";
+  document.getElementById("profile-menu").style.display = "block";
+  hideAllSections();
+  document.getElementById("welcome").style.display = "block";
+  document.getElementById("welcome-text").innerText = `Welcome to DishCovery, ${currentUser}!`;
+  document.title = `DishCovery - ${currentUser}`;
+}
+
+function openSection(name) {
+  hideAllSections();
+  document.getElementById(`${name}-section`).style.display = "block";
+}
+
+function hideAllSections() {
+  document.querySelectorAll(".content").forEach(sec => sec.style.display = "none");
+}
+
+// logout
+function logout() {
+  currentUser = null;
+  document.getElementById("auth-box").style.display = "flex";
+  document.getElementById("profile-menu").style.display = "none";
+  hideAllSections();
+  document.title = "DishCovery - Login";
+}
+
+// edit profile 
+document.getElementById("profile-pic").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (file) document.getElementById("profile-preview").src = URL.createObjectURL(file);
+});
+document.getElementById("bg-pic").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (file) document.getElementById("bg-preview").src = URL.createObjectURL(file);
+});
+
+// 
+function saveProfile() {
+  alert("Profile saved! (This will be connected to backend later.)");
+}
+</script>
+</body>
+</html>
