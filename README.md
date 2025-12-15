@@ -4,7 +4,6 @@
 
 DishCovery is a comprehensive web application that leverages artificial intelligence and computer vision to transform how users discover and create recipes. By combining AI recipe generation, computer vision fridge analysis, and database recipe search, DishCovery helps users make the most of their available ingredients while reducing food waste and inspiring culinary creativity.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-18.x-blue.svg)](https://reactjs.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)](https://fastapi.tiangolo.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-brightgreen.svg)](https://www.mongodb.com/)
@@ -84,7 +83,7 @@ cp .env.example .env
 
 ```env
 # MongoDB
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/
+MONGO_URI= MongoURI
 DB_NAME=dishcovery
 
 # API Keys
