@@ -53,6 +53,7 @@ DishCovery is a comprehensive web application that leverages artificial intellig
   - Groq API Key
   - Roboflow API Key
   - Spoonacular API Key
+  - Pollination API Key
 
 ### Installation
 
