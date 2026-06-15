@@ -1,4 +1,4 @@
-# DishCovery 🍳
+# DishCovery
 
 **AI-Powered Recipe Discovery and Meal Planning Platform**
 
@@ -10,30 +10,30 @@ DishCovery is a comprehensive web application that leverages artificial intellig
 
 ---
 
-## 🌟 Features
+## Features
 
-### 🤖 AI Recipe Generator with RAG
+### AI Recipe Generator with RAG
 - **Intelligent Recipe Generation**: Create personalized recipes using Groq's Llama 3.3 70B LLM
 - **RAG Implementation**: Retrieval-Augmented Generation with Sentence Transformers for contextually relevant recipes
 - **Iterative Refinement**: Conversational feedback system to improve recipes ("make it vegetarian", "reduce cooking time")
 - **Customization Options**: Dietary restrictions, cuisine preferences, meal types, and serving sizes
 - **AI-Generated Images**: Automatic food photography using Pollinations.ai
 
-### 📸 Computer Vision Fridge Analyzer
+### Computer Vision Fridge Analyzer
 - **Ingredient Detection**: Analyze refrigerator photos using Roboflow workflows with Google Gemini
 - **Confidence Scoring**: High (90%+), Good (70-89%), Low (<70%) confidence indicators
 - **Two-Step Workflow**: Review, edit, add, or remove detected ingredients before recipe generation
 - **Multi-Source Generation**: Choose between AI-generated recipes or Spoonacular database search
 - **Smart Validation**: Automatic filtering of non-food items (tables, phones, etc.)
 
-### 🔍 Database Recipe Search
+###  Database Recipe Search
 - **Spoonacular Integration**: Access thousands of verified recipes from extensive database
 - **Ingredient Matching**: Search by available ingredients with match indicators
 - **Two-Stage Loading**: Fast initial results with on-demand detailed recipe information
 - **Comprehensive Details**: Step-by-step instructions, nutrition facts, and ingredient lists
 - **Optimized Performance**: Minimized API calls for better response times
 
-### 🔐 User Authentication & Favorites
+###  User Authentication & Favorites
 - **Secure Authentication**: JWT tokens with Bcrypt password hashing
 - **Universal Favorites**: Save recipes from all sources (AI, Fridge, Database)
 - **Profile Management**: View favorites, track recipe history, manage account
@@ -42,7 +42,7 @@ DishCovery is a comprehensive web application that leverages artificial intellig
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -137,7 +137,7 @@ Frontend will run on `http://localhost:3000`
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 dishcovery/
@@ -185,7 +185,7 @@ dishcovery/
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 ### Frontend
 - **React.js 18** - UI framework
@@ -213,7 +213,7 @@ dishcovery/
 
 ---
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### Authentication (`/api/auth`)
 - `POST /auth/signup` - Register new user
@@ -246,7 +246,7 @@ dishcovery/
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Backend API Testing
 
@@ -280,7 +280,7 @@ curl http://localhost:8000/api/ai/test
 
 ---
 
-## 🔧 Configuration
+##  Configuration
 
 ### Environment Variables
 
@@ -410,7 +410,3 @@ npm run build
 - **MongoDB Atlas** for reliable database hosting
 - **Pollinations.ai** for AI image generation
 - Academic mentor for guidance throughout development
-
----
-
-**Made with ❤️ and AI by DishCovery Team**
